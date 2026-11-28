@@ -25,7 +25,14 @@
 
   function detectProvider() {
     const host = String(location.hostname || '').toLowerCase();
-    if (host === 'music.yandex.ru' || host === 'music.yandex.com') return 'yandex';
+    if (host === 'music.yandex.ru'
+      || host === 'music.yandex.com'
+      || host === 'music.yandex.by'
+      || host === 'music.yandex.kz'
+      || host === 'music.yandex.ua'
+      || /^music\.yandex\.[a-z.]+$/.test(host)) {
+      return 'yandex';
+    }
     if (host === 'vk.com' || host === 'm.vk.com' || host === 'vk.ru' || host.endsWith('.vk.com') || host.endsWith('.vk.ru')) {
       return 'vk';
     }

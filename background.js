@@ -288,10 +288,50 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return false;
   }
 
+  if (message?.type === 'OPEN_HELP') {
+    chrome.tabs.create({ url: `${SERVER_BASE}/help.html` });
+    sendResponse({ ok: true });
+    return false;
+  }
+
   if (message?.type === 'OPEN_PRIVACY') {
     chrome.tabs.create({ url: chrome.runtime.getURL('privacy.html') });
     sendResponse({ ok: true });
     return false;
+  }
+
+  if (message?.type === 'DIAGNOSE') {
+    (async () => {
+      const musicUrls = [
+        'https://music.yandex.ru/*',
+        'https://music.yandex.com/*',
+        'https://music.yandex.by/*',
+        'https://music.yandex.kz/*',
+        'https://music.yandex.ua/*',
+        'https://vk.com/*',
+        'https://m.vk.com/*',
+        'https://vk.ru/*',
+        'https://open.spotify.com/*',
+        'https://music.youtube.com/*'
+      ];
+      let tabs = [];
+      try {
+        tabs = await chrome.tabs.query({ url: musicUrls });
+      } catch (_) {
+        tabs = [];
+      }
+      sendResponse({
+        ok: true,
+        musicTabCount: tabs.length,
+        musicTabs: tabs.slice(0, 8).map((tab) => ({
+          id: tab.id,
+          url: tab.url || '',
+          title: tab.title || '',
+          audible: Boolean(tab.audible)
+        }))
+      });
+    })();
+    return true;
   }
 
   return false;

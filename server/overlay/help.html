@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Помощь — TrackPulse</title>
+  <link rel="stylesheet" href="stats.css">
+  <style>
+    .help { width: min(820px, calc(100% - 40px)); margin: 0 auto; padding: 36px 0 60px; }
+    .help h1 { margin: 0 0 8px; font-size: 32px; }
+    .help h2 { margin: 28px 0 10px; font-size: 18px; }
+    .help p, .help li { color: var(--muted); line-height: 1.55; font-size: 14px; }
+    .help code { color: var(--accent); }
+    .help .card { padding: 18px 20px; margin-top: 14px; }
+    .ok { color: #59d98d !important; }
+    .bad { color: #ff6c7d !important; }
+  </style>
+</head>
+<body>
+  <main class="help">
+    <p class="eyebrow">TRACKPULSE</p>
+    <h1>Если ничего не работает</h1>
+    <p>Ниже — типичные причины, почему у другого человека «не воспроизводится» оверлей.</p>
+
+    <article class="card">
+      <h2>1. Сервер не запущен</h2>
+      <p>Без локального сервера расширение некуда слать трек. Запустите <code>start-daemon.bat</code> или <code>START.bat</code>.</p>
+      <p>Проверка: откройте <a href="http://127.0.0.1:18181/health">http://127.0.0.1:18181/health</a> — должно быть <code>"ok": true</code>.</p>
+    </article>
+
+    <article class="card">
+      <h2>2. Расширение не загружено в этот браузер</h2>
+      <p><code>INSTALL.bat</code> раньше открывал в основном Edge. Нужно вручную:</p>
+      <ul>
+        <li>Edge: <code>edge://extensions</code></li>
+        <li>Chrome: <code>chrome://extensions</code></li>
+        <li>Opera: <code>opera://extensions</code></li>
+      </ul>
+      <p>Режим разработчика → «Загрузить распакованное» → папка TrackPulse.</p>
+    </article>
+
+    <article class="card">
+      <h2>3. Музыка не в браузерной вкладке</h2>
+      <p class="bad">Десктоп-приложения Яндекс Музыки / Spotify / VK не читаются.</p>
+      <p class="ok">Нужна вкладка сайта: music.yandex.ru, vk.com, open.spotify.com, music.youtube.com.</p>
+      <p>После установки расширения <strong>обновите вкладку с музыкой (F5)</strong> и нажмите Play.</p>
+    </article>
+
+    <article class="card">
+      <h2>4. Проверка через иконку TrackPulse</h2>
+      <ol>
+        <li>«Сервер не запущен» → батник сервера</li>
+        <li>«Сервер подключён», но трека нет → вкладка музыки + F5 + Play</li>
+        <li>Трек виден в popup, но пусто в OBS → Refresh cache у Browser Source, URL ровно <code>http://127.0.0.1:18181/</code></li>
+      </ol>
+    </article>
+
+    <article class="card">
+      <h2>5. Opera</h2>
+      <p>Opera на Chromium обычно подходит, но расширение ставится отдельно от Edge. Страница: <code>opera://extensions</code>. Иногда мешают блокировщики / VPN на localhost — проверьте health-ссылку выше.</p>
+    </article>
+
+    <p style="margin-top:24px"><a class="ghost" href="/">← К оверлею</a> · <a class="ghost" href="/stats.html">История</a></p>
+  </main>
+  <script src="theme-apply.js"></script>
+</body>
+</html>

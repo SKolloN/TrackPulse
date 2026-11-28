@@ -104,7 +104,7 @@ Write-Host 'Extension will try auto-reload. If not, open edge://extensions and c
 try {
     Add-Type -AssemblyName PresentationFramework
     [System.Windows.MessageBox]::Show(
-        "Updated to $($release.tag_name)`n`nTrackPulse попробует перезагрузить расширение сам.`nЕсли нет — откройте edge://extensions и нажмите Reload.`nПапка data\ сохранена.",
+        "Updated to $($release.tag_name)`n`nTrackPulse попробует перезагрузить расширение сам.`nЕсли нет — Reload в edge://extensions / chrome://extensions / opera://extensions.`nПапка data\ сохранена.",
         'TrackPulse Update'
     ) | Out-Null
 } catch {}
